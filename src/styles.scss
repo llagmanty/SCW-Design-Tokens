@@ -1,0 +1,32 @@
+/* SCW Design System — global styles.
+ * Component styling lives in the PrimeNG theme preset (src/app/theme/scw.preset.ts);
+ * this file only hosts resets and app-shell defaults, layered below the theme. */
+
+@use 'primeicons/primeicons.css';
+
+@layer app-reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Native form controls & scrollbars follow the active scheme; the
+     * `.scw-dark` selector (see scwThemeOptions) opts into dark mode. */
+    color-scheme: light;
+  }
+
+  html.scw-dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--p-typography-font-family, system-ui, sans-serif);
+    font-size: var(--p-typography-font-size, 0.875rem);
+    line-height: var(--p-typography-line-height, 1.5);
+    color: var(--p-text-color);
+    background: var(--p-surface-50);
+  }
+}
