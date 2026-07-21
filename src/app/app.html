@@ -1,0 +1,65 @@
+<main class="showcase">
+  <header class="showcase__header">
+    <h1>{{ title() }}</h1>
+    <p>
+      Token-driven component library on Angular + PrimeNG. Run
+      <code>npm run storybook</code> for the full workshop.
+    </p>
+    <scw-button
+      label="Toggle dark mode"
+      variant="secondary"
+      icon="pi pi-moon"
+      (clicked)="toggleDarkMode()"
+    />
+  </header>
+
+  <div class="showcase__grid">
+    <scw-card title="Buttons" subtitle="Variants, sizes & states" elevation="sm">
+      <div class="showcase__row">
+        <scw-button label="Primary" />
+        <scw-button label="Secondary" variant="secondary" />
+        <scw-button label="Outlined" variant="outlined" />
+        <scw-button label="Text" variant="text" />
+      </div>
+      <div class="showcase__row">
+        <scw-button label="Small" size="sm" />
+        <scw-button label="Large" size="lg" />
+        <scw-button label="Danger" severity="danger" />
+        <scw-button label="Disabled" [disabled]="true" />
+      </div>
+    </scw-card>
+
+    <scw-card title="Form" subtitle="Input Text + loading action" elevation="sm">
+      <scw-input-text
+        label="Work email"
+        type="email"
+        placeholder="name@company.com"
+        helperText="We'll only use this for the demo."
+        autocomplete="email"
+        [required]="true"
+        [(ngModel)]="email"
+      />
+      <div scwCardFooter class="showcase__row showcase__row--end">
+        <scw-button label="Cancel" variant="text" />
+        <scw-button
+          [label]="saving() ? 'Saving…' : 'Save'"
+          icon="pi pi-check"
+          [loading]="saving()"
+          (clicked)="save()"
+        />
+      </div>
+    </scw-card>
+
+    <scw-card
+      title="Elevation"
+      subtitle="Card shadow bound to --p-shadow-*"
+      elevation="lg"
+    >
+      <div scwCardHeader class="showcase__hero" aria-hidden="true"></div>
+      <p class="showcase__copy">
+        This card sits at <code>elevation="lg"</code>; its header slot is
+        painted with the primary alias tokens.
+      </p>
+    </scw-card>
+  </div>
+</main>
