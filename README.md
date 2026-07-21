@@ -138,6 +138,10 @@ global `--p-shadow-*` scale; `bordered` adds a token-colored 1px border for flat
 
 ## Storybook
 
+- **Published workshop**: every push to `main` deploys the static Storybook to GitHub Pages at
+  <https://llagmanty.github.io/SCW-Design-Tokens/> (`.github/workflows/deploy-storybook.yml`;
+  also triggerable manually via _Actions → Deploy Storybook_). PR builds are attached to each CI
+  run as the `storybook-static` artifact.
 - CSF 3 stories with typed `Meta` / `StoryObj`, interactive controls and autodocs live next to each
   component (`*.stories.ts`).
 - **Foundations/Design Tokens** renders the live color ramps, spacing, radii and elevation scales
