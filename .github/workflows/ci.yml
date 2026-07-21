@@ -31,6 +31,9 @@ jobs:
       - name: Check formatting
         run: npx prettier --check "src/**/*.ts" ".storybook/*.ts"
 
+      - name: Check Figma tokens are in sync with the preset
+        run: npm run tokens:check
+
       - name: Build application
         run: npm run build
 

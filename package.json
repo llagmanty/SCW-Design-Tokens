@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "storybook": "ng run scw-design-tokens:storybook",
-    "build-storybook": "ng run scw-design-tokens:build-storybook"
+    "build-storybook": "ng run scw-design-tokens:build-storybook",
+    "tokens:figma": "node scripts/generate-figma-tokens.mjs",
+    "tokens:check": "node scripts/generate-figma-tokens.mjs --check"
   },
   "private": true,
   "packageManager": "npm@11.12.1",

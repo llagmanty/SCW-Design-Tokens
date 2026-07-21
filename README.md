@@ -44,6 +44,30 @@ Every token is emitted as a CSS custom property with the `--p-` prefix
 (`{shadow.md}` → `var(--p-shadow-md)`, `{space.sm}` → `var(--p-space-sm)`), so application CSS and
 wrapper components consume the same source of truth as PrimeNG itself.
 
+### Figma token mapping
+
+The preset is exported to [`design-tokens/figma.tokens.json`](design-tokens/figma.tokens.json) in
+W3C Design Tokens (DTCG) format — the format Figma variable importers such as Tokens Studio
+consume. The file is **generated** (`npm run tokens:figma`) and CI fails if it drifts from the
+preset (`npm run tokens:check`), so code stays the single source of truth.
+
+| Figma variable collection | Token set in the JSON | Preset tier                                                                | CSS output                                       |
+| ------------------------- | --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------ |
+| **Primitives**            | `global`              | `primitive` (brand ramp, `space`, `shadow`, `borderRadius`, base palettes) | `--p-brand-500`, `--p-space-md`, …               |
+| **Alias** — mode _Light_  | `alias/light`         | `semantic`, light side of `light-dark()`                                   | `--p-primary-color`, `--p-text-color`, …         |
+| **Alias** — mode _Dark_   | `alias/dark`          | `semantic`, dark side of `light-dark()`                                    | same variables, dark scheme                      |
+| **Component**             | `component`           | `components` (button, card, inputtext, …)                                  | `--p-button-border-radius`, `--p-card-shadow`, … |
+
+Value translation rules: preset references become DTCG aliases (`{brand.500}` →
+`{global.brand.500}`, `{focus.ring.width}` → `{alias.focusRing.width}`), and `light-dark(a, b)`
+pairs split into the Light/Dark alias modes. Every alias in the generated document resolves —
+round-trip safe for import.
+
+Workflow: **code → Figma** — import `figma.tokens.json` into the Figma library (Tokens Studio or
+the variables import API) whenever the preset changes. **Figma → code** — when design edits
+variables in Figma, apply the change to `scw.preset.ts` and regenerate; the CI check guarantees
+the two never silently diverge.
+
 The preset is injected once in [`src/app/app.config.ts`](src/app/app.config.ts):
 
 ```ts
