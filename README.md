@@ -3,6 +3,23 @@
 Production-ready, **token-driven design system** built on **Angular 22** (standalone components),
 **PrimeNG 22** (custom theme preset, no legacy SCSS overrides) and **Storybook 10** (CSF 3).
 
+## Versions
+
+| Package                               | Version                        | Notes                                                                         |
+| ------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------- |
+| Angular (`@angular/core`, CLI)        | 22.0.7                         | Standalone components, signal `input()`/`output()`/`model()` APIs             |
+| `@angular/cdk`                        | 22.0.5                         | PrimeNG peer dependency                                                       |
+| PrimeNG                               | 22.0.0                         | Styled mode with custom preset via `providePrimeNG`                           |
+| `@primeuix/themes`                    | 3.0.0                          | `definePreset` + Aura base; v3 resolves color schemes with CSS `light-dark()` |
+| PrimeIcons                            | 7.0.0                          | Icon font (`pi pi-*`)                                                         |
+| Storybook (`@storybook/angular-vite`) | 10.5.3                         | Vite-based Angular framework, CSF 3, docs/a11y/vitest addons                  |
+| TypeScript                            | 6.0.3                          |                                                                               |
+| RxJS / zone.js                        | 7.8.2 / 0.16.2                 |                                                                               |
+| Vitest / Playwright                   | 4.1.10 / 1.61.1                | Unit tests + browser-mode story tests                                         |
+| Node.js                               | ≥ 22.22.3 (24 LTS recommended) | Angular 22 minimum; CI runs on Node 24                                        |
+
+Exact resolved versions live in `package-lock.json`; ranges in `package.json`.
+
 ```bash
 npm install
 npm start              # component showcase app → http://localhost:4200
@@ -17,11 +34,11 @@ npm run build-storybook              # static Storybook → ./storybook-static
 The theme lives in [`src/app/theme/scw.preset.ts`](src/app/theme/scw.preset.ts) and follows a
 three-tier model that maps 1:1 onto Figma variable collections:
 
-| Tier | Preset key | Examples | Rule |
-| --- | --- | --- | --- |
-| **Global** (primitive) | `primitive` | `brand.500`, `space.md`, `shadow.lg`, `borderRadius.md` | The only place raw values live. Never consumed by components directly. |
-| **Alias** (semantic) | `semantic` | `primary.color`, `focusRing`, `formField.paddingX`, `text.muted.color` | Maps primitives to *intent*. Swap the brand ramp here to re-skin everything. |
-| **Component** | `components` | `button.root.borderRadius`, `card.body.padding` | Per-component overrides, resolved through the alias tier. |
+| Tier                   | Preset key   | Examples                                                               | Rule                                                                         |
+| ---------------------- | ------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Global** (primitive) | `primitive`  | `brand.500`, `space.md`, `shadow.lg`, `borderRadius.md`                | The only place raw values live. Never consumed by components directly.       |
+| **Alias** (semantic)   | `semantic`   | `primary.color`, `focusRing`, `formField.paddingX`, `text.muted.color` | Maps primitives to _intent_. Swap the brand ramp here to re-skin everything. |
+| **Component**          | `components` | `button.root.borderRadius`, `card.body.padding`                        | Per-component overrides, resolved through the alias tier.                    |
 
 Every token is emitted as a CSS custom property with the `--p-` prefix
 (`{shadow.md}` → `var(--p-shadow-md)`, `{space.sm}` → `var(--p-space-sm)`), so application CSS and
@@ -32,7 +49,7 @@ The preset is injected once in [`src/app/app.config.ts`](src/app/app.config.ts):
 ```ts
 providePrimeNG({
   theme: { preset: ScwPreset, options: scwThemeOptions },
-})
+});
 ```
 
 and mirrored in [`.storybook/preview.ts`](.storybook/preview.ts) so the Storybook canvas renders
@@ -63,10 +80,15 @@ Outputs: `clicked`, `focused`, `blurred`.
 
 ```html
 <scw-input-text
-  label="Work email" type="email" autocomplete="email"
-  helperText="We'll never share it." [required]="true"
-  [invalid]="form.controls.email.invalid" errorText="Enter a valid email."
-  formControlName="email" />
+  label="Work email"
+  type="email"
+  autocomplete="email"
+  helperText="We'll never share it."
+  [required]="true"
+  [invalid]="form.controls.email.invalid"
+  errorText="Enter a valid email."
+  formControlName="email"
+/>
 ```
 
 Works with `[(ngModel)]`, `[(value)]` and reactive forms. Label/helper/error are wired with
@@ -76,9 +98,12 @@ Works with `[(ngModel)]`, `[(value)]` and reactive forms. Label/helper/error are
 
 ```html
 <scw-card title="Quarterly report" subtitle="Q2 2026" elevation="md">
-  <img scwCardHeader src="hero.png" alt="" />   <!-- header slot (media) -->
-  <p>Body content…</p>                          <!-- default slot -->
-  <div scwCardFooter>                           <!-- footer slot (actions) -->
+  <img scwCardHeader src="hero.png" alt="" />
+  <!-- header slot (media) -->
+  <p>Body content…</p>
+  <!-- default slot -->
+  <div scwCardFooter>
+    <!-- footer slot (actions) -->
     <scw-button label="Open" />
   </div>
 </scw-card>
