@@ -31,20 +31,15 @@
  * thread and the test environment are untouched.
  */
 
-/** True once the stub has been installed, so it is only done once. */
-let installed = false;
-
 /**
  * Installs a stand-in `document` when running somewhere without one.
  *
- * Safe to call repeatedly, and a no-op wherever a real DOM exists.
+ * Idempotent by inspection rather than by a "have I run?" flag: the condition
+ * that matters is whether a `document` exists right now, and a latched flag
+ * would skip the install in any context where one disappears between calls.
+ * A no-op wherever a real DOM is present.
  */
 export function installWorkerDomShim(): void {
-  if (installed || typeof globalThis === 'undefined') {
-    return;
-  }
-  installed = true;
-
   const global = globalThis as { document?: unknown };
   if (global.document !== undefined) {
     return;
