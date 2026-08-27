@@ -11,6 +11,14 @@ export default defineConfig({
   test: {
     projects: [{
       extends: true,
+      test: {
+        name: 'unit',
+        environment: 'node',
+        include: ['src/**/*.spec.ts'],
+        exclude: ['src/**/*.stories.ts', 'src/app/app.spec.ts'],
+      },
+    }, {
+      extends: true,
       plugins: [// Forwards Angular build options (styles, assets, zoneless, …) into standalone vitest runs
       storybookAngularVitest({}),
       // The plugin will run tests for the stories defined in your Storybook config
