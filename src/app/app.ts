@@ -1,38 +1,17 @@
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
-import {
-  ScwButtonComponent,
-  ScwCardComponent,
-  ScwCardFooterDirective,
-  ScwCardHeaderDirective,
-  ScwInputTextComponent,
-} from './design-system';
-
+/**
+ * Application shell.
+ *
+ * Deliberately empty apart from the outlet: both screens own their own
+ * chrome, and the viewer needs the full viewport without a wrapper imposing
+ * padding or a max-width on it.
+ */
 @Component({
   selector: 'app-root',
-  imports: [
-    FormsModule,
-    ScwButtonComponent,
-    ScwInputTextComponent,
-    ScwCardComponent,
-    ScwCardHeaderDirective,
-    ScwCardFooterDirective,
-  ],
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
 })
-export class App {
-  protected readonly title = signal('SCW Design System');
-  protected readonly email = signal('');
-  protected readonly saving = signal(false);
-
-  protected save(): void {
-    this.saving.set(true);
-    setTimeout(() => this.saving.set(false), 1500);
-  }
-
-  protected toggleDarkMode(): void {
-    document.documentElement.classList.toggle('scw-dark');
-  }
-}
+export class App {}

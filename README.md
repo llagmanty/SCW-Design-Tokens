@@ -3,6 +3,11 @@
 Production-ready, **token-driven design system** built on **Angular 22** (standalone components),
 **PrimeNG 22** (custom theme preset, no legacy SCSS overrides) and **Storybook 10** (CSF 3).
 
+Ships with a real consumer of the tokens: the
+**[Vaughan Building Footprint Viewer](docs/footprint-viewer.md)** — a WebGL map that previews every
+building footprint in the City of Vaughan and exports the set, or a drawn subset, to GeoJSON,
+Esri Shapefile, AutoCAD DXF and KML entirely in the browser.
+
 ## Versions
 
 | Package                               | Version                        | Notes                                                                         |
@@ -22,12 +27,47 @@ Exact resolved versions live in `package-lock.json`; ranges in `package.json`.
 
 ```bash
 npm install
-npm start              # component showcase app → http://localhost:4200
+npm start              # app → http://localhost:4200 (viewer at /, showcase at /design-system)
 npm run storybook      # Storybook workshop     → http://localhost:6006
-npm test               # unit tests (Vitest)
+npm test               # every suite
+npx vitest run --project=unit        # pure logic, no browser needed
 npx vitest run --project=storybook   # every story rendered & asserted in Chromium
 npm run build-storybook              # static Storybook → ./storybook-static
 ```
+
+## Routes
+
+| Route            | Screen                            |
+| ---------------- | --------------------------------- |
+| `/`              | Vaughan Building Footprint Viewer |
+| `/design-system` | Component showcase                |
+
+Both are lazily loaded — the viewer pulls in MapLibre and the export writers, which together dwarf
+the rest of the bundle and have no business loading for someone who only wanted the gallery.
+
+## Vaughan Building Footprint Viewer
+
+Loads York Region's authoritative Building Footprint layer over the ArcGIS REST API, renders it on
+a WebGL map, and serialises a selection to four industry formats on a worker thread.
+
+- **Ingest** — server-side `where=MUNICIPALITY='Vaughan'`, `f=geojson`, `outSR=4326`, paginated
+  with `resultOffset`/`resultRecordCount` past the layer's record cap.
+- **Render** — MapLibre GL JS; the GeoJSON source is tiled with `geojson-vt` inside the renderer,
+  so only viewport geometry ever reaches the GPU.
+- **Select** — rectangle or lasso, filtered with a bounding-box prefilter ahead of Turf's exact
+  `booleanIntersects`.
+- **Export** — GeoJSON, Esri Shapefile (zipped, dBase-safe column names), AutoCAD DXF (reprojected
+  to NAD83 / UTM 17N), KML. All in a Web Worker so the map stays interactive.
+
+The map's colours are resolved from the same `--p-*` tokens as everything else, so it follows the
+theme — including dark mode — without duplicating a single colour value. See
+[`docs/footprint-viewer.md`](docs/footprint-viewer.md) for the full architecture, the data
+provenance, and the format-specific gotchas each writer has to handle.
+
+> The default feature-service URL in `src/app/features/footprint-viewer/data/footprint-source.config.ts`
+> was written from the dataset's documentation and **has not been verified against the live
+> service** — the build environment blocks outbound requests to it. Use **Test connection** in the
+> viewer on first run, and correct the URL under **Settings** if it fails.
 
 ## Design token architecture
 
